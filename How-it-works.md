@@ -46,6 +46,21 @@ was and glides to its new place over 0.6 s (not over more than 150 m: further, i
 each frame is drawn, and put back after, so the game's own camera never sees an offset (the first try moved the pivot itself,
 and when a kerbal stepped out it put the camera under the launch pad: a kerbal's pivot is his own, and nothing set it back).
 
+Where the game also turns the view at the switch (a kerbal going out or coming back aboard, another craft taken over), the turn
+is eased out over the same 0.6 s. Until 2026-10-24 only the place was: the picture turned at once and then slid across from the
+old place, the craft out of sight for half a second, which looked worse than the game's own cut. The two cameras that take the
+flight camera's look before it is glided, the stars' and the far scene's in scaled space, are turned with it while each draws,
+so the Mun, the sun's disc and the far ground turn with the rest.
+
+**At a docking's latch** (since 0.3.0) the camera follows the same thing, but as the two craft join the game sets its camera's
+heading and pitch afresh against a frame of its own that it then eases round, and the view leapt round the craft from one frame
+to the next (85 degrees in the dockings filmed on 2026-10-25, the AI Bridge's docking program's and by hand alike; given back the
+old angles, the camera went on round with the frame). Now the camera is kept where it was from the craft: drawn from there on
+the latch's frame, and for a second and a half after the game's angles are made again from that place by the game's own
+`SetCamCoordsFromPosition`, the camera drawn from there until the game's own placing has come back to it (two frames), the
+stars' and the far scene's cameras turned with it. Filmed with every frame: no flash or jump at the latch. Only while the game
+itself is placing its camera: a camera another mod holds (Cinema Camera's moves) is left alone.
+
 (The game's camera already eases its pivot towards the craft's centre of mass over a second or two when that moves, as at
 staging, when the spent stage falls away: there is no jump there to glide over. Nor does a craft standing on the ground
 tremble in the picture, as the physics of legs and wheels might make it: looked at on 2026-10-19, the lander standing on the
