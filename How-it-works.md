@@ -61,6 +61,16 @@ the latch's frame, and for a second and a half after the game's angles are made 
 stars' and the far scene's cameras turned with it. Filmed with every frame: no flash or jump at the latch. Only while the game
 itself is placing its camera: a camera another mod holds (Cinema Camera's moves) is left alone.
 
+**Mended in 0.3.1:** on the PC (Direct3D 11), and here too with the other craft left turning, one frame of
+another view still showed at the latch (the motion tool's flash: 100 % of the picture there, 59 % here), and the next frame
+was smeared with it (Scatterer's temporal anti-aliasing carries each frame into the next). The camera had been put back where
+it was, and then the game's `SetCamCoordsFromPosition` called, which ends by turning the camera's pivot: the camera hangs
+from the pivot, so it was swung off again and drawn from there. Now it is put back after that call, its place and its turn,
+and the cameras of the stars and the far scene are turned from the look they took from the game's camera that frame (the far
+scene's camera takes it at its order 550 and the stars' at 1000, after the game's camera at 30 and before this mod's late
+step at 8008). Filmed again with every frame, the other craft left turning and held still by its SAS: no flash or jump at
+the latch; and on the PC on Direct3D 11 (its docking test, the other craft left turning): docked, no flash at the latch.
+
 (The game's camera already eases its pivot towards the craft's centre of mass over a second or two when that moves, as at
 staging, when the spent stage falls away: there is no jump there to glide over. Nor does a craft standing on the ground
 tremble in the picture, as the physics of legs and wheels might make it: looked at on 2026-10-19, the lander standing on the
