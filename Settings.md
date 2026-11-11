@@ -11,5 +11,12 @@ In the Keystone window (the keystone button on the game's toolbar, or Alt-K; Opt
 * **Glide to what it follows next** (on): when the camera changes what it follows, it glides there over 0.6 s instead of
   jumping (up to 150 m).
 
+With Keystone 0.11.0 the page has a Simple view (the settings above) and an Advanced one, which adds two finer details
+(with an older Keystone they are on the page with the rest). Each as installed is the camera as it was before them:
+
+* **The glide takes** (0.6 s): how long the camera takes to glide to what it follows next, easing in and out, 0.1 to 3 s.
+* **Glided no further than** (150 m): from further than this the camera goes to what it follows next at once, as the game
+  has it, 10 to 1000 m.
+
 The page also says how fast the craft is spinning, how far the game would have turned the view for it, and how far the last
 glide went.
